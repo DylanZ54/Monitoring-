@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Innora Rent Watch</title>
+  <meta name="description" content="Track Innora's monthly money in and out and get a plain-language warning when rent can't be covered.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Innora · Finance</div>
+      <h1>Rent Watch</h1>
+      <p>Record money in and money out each month. Rent Watch tells you, in plain words, whether there is enough left to pay the office rent.</p>
+    </div>
+    <div class="rent-chip"><span class="muted">Office rent</span><b class="num" id="chip-rent">$833K</b><span class="muted">/ month</span></div>
+  </header>
+
+  <div class="notice" id="status-note" hidden></div>
+  <div class="notice" id="example-note" hidden>
+    <span>These are example numbers, not Innora's real figures. Remove them when you start adding your own.</span>
+    <span class="actions" id="example-actions"><button type="button" id="ex-remove">Remove example data</button></span>
+  </div>
+
+  <section class="verdict" id="verdict" aria-live="polite">
+    <div class="eyebrow" id="v-eyebrow">Latest month</div>
+    <h2 id="v-head">Loading your numbers…</h2>
+    <p class="say" id="v-say">Rent Watch is reading the saved entries.</p>
+    <div class="meter" id="v-meter" hidden>
+      <div class="meter-track">
+        <div class="meter-fill" id="v-fill"></div>
+        <div class="meter-mark" id="v-mark-rent"></div>
+        <div class="meter-mark meter-mark-soft" id="v-mark-comfort"></div>
+      </div>
+      <div class="meter-labels"><span id="v-lab-rent">Rent</span><span id="v-lab-comfort">Comfort level</span></div>
+    </div>
+    <div class="figures" id="v-figs" hidden></div>
+    <div class="outlook" id="v-outlook" hidden></div>
+  </section>
+
+  <div class="main">
+    <section class="panel" aria-labelledby="h-report">
+      <div class="panel-head">
+        <h3 id="h-report">Month by month</h3>
+        <span class="muted small">What's left before rent, against the rent line</span>
+      </div>
+      <div class="chart-box" id="chart"></div>
+      <div class="legend">
+        <span><i class="sw sw-safe"></i>Covered</span>
+        <span><i class="sw sw-tight"></i>Covered, barely</span>
+        <span><i class="sw sw-danger"></i>Can't cover</span>
+        <span><i class="sw sw-line"></i>Monthly rent</span>
+      </div>
+      <div class="months" id="months"></div>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-labelledby="h-add">
+        <h3 id="h-add">Add money in or out</h3>
+        <form id="add-form" novalidate>
+          <div class="seg" role="group" aria-label="Type of entry">
+            <button type="button" id="k-in" aria-pressed="true">Money in</button>
+            <button type="button" id="k-out" aria-pressed="false">Money out</button>
+          </div>
+          <div class="row2">
+            <label for="f-month">Month<input type="month" id="f-month" required></label>
+            <label for="f-cat">Category<select id="f-cat"></select></label>
+          </div>
+          <label for="f-amount">Amount <span class="hint">Type 1.2M, 850K or 1200000</span><input id="f-amount" inputmode="decimal" autocomplete="off" placeholder="e.g. 62M"></label>
+          <label for="f-note">Note <span class="hint">Optional</span><input id="f-note" maxlength="120" autocomplete="off" placeholder="e.g. Q4 enterprise renewals"></label>
+          <p class="hint flat">Don't add rent here. It's set under Rent and savings and counted for every month.</p>
+          <p class="err" id="add-err"></p>
+          <button class="primary" type="submit" id="add-btn">Add entry</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="h-entries">
+        <div class="panel-head">
+          <h3 id="h-entries">Entries</h3>
+          <label for="list-month" class="inline-label">Month <select id="list-month"></select></label>
+        </div>
+        <ul class="entries" id="entries"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="h-settings">
+        <h3 id="h-settings">Rent and savings</h3>
+        <form id="set-form" novalidate>
+          <label for="s-rent">Office rent per month <span class="hint" id="s-rent-year">$10M a year</span><input id="s-rent" inputmode="decimal" autocomplete="off"></label>
+          <label for="s-comfort">Warn me when what's left is under
+            <select id="s-comfort">
+              <option value="1.25">1.25 × rent</option>
+              <option value="1.5">1.5 × rent</option>
+              <option value="2">2 × rent</option>
+              <option value="3">3 × rent</option>
+            </select>
+          </label>
+          <label for="s-reserve">Cash savings <span class="hint">Used to say how long savings could fill a gap</span><input id="s-reserve" inputmode="decimal" autocomplete="off" placeholder="e.g. 25M"></label>
+          <p class="err" id="set-err"></p>
+          <button type="submit" id="set-btn">Save settings</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+</body>
+</html>
